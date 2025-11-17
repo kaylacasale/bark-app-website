@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bark - Animal Sound Classification App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #3B82F6, #1E40AF);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #3B82F6, #1E40AF);
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #3B82F6;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #3B82F6;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: #f8fafc;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1f2937;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #1f2937;
+        }
+
+        .feature-card p {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        /* App Screenshots */
+        .screenshots {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .screenshots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .screenshot {
+            text-align: center;
+        }
+
+        .phone-mockup {
+            width: 280px;
+            height: 500px;
+            background: linear-gradient(145deg, #f0f0f0, #cacaca);
+            border-radius: 25px;
+            padding: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            margin: 0 auto 1rem;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .screen-header {
+            background: linear-gradient(135deg, #3B82F6, #1E40AF);
+            color: white;
+            padding: 1rem;
+            flex-shrink: 0;
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .app-header h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .header-subtitle {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .screen-content {
+            padding: 1rem;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .screenshot-label {
+            font-weight: 600;
+            color: #374151;
+            margin-top: 1rem;
+        }
+
+        /* Recording Interface Styles */
+        .animal-selector {
+            margin-bottom: 1.5rem;
+        }
+
+        .selector-label {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-bottom: 0.8rem;
+        }
+
+        .animal-options {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .animal-option {
+            padding: 0.5rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            background: #f9fafb;
+        }
+
+        .animal-option.selected {
+            background: #3B82F6;
+            color: white;
+            border-color: #3B82F6;
+        }
+
+        .recording-section {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .record-button {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #3B82F6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .mic-icon {
+            font-size: 2rem;
+        }
+
+        .record-text {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timer {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #1f2937;
+        }
+
+        .upload-section {
+            text-align: center;
+        }
+
+        .upload-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem;
+            border: 2px dashed #d1d5db;
+            border-radius: 8px;
+            background: #f9fafb;
+            color: #3B82F6;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Predictions Styles */
+        .prediction-item {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .prediction-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-name {
+            font-weight: 600;
+            color: #374151;
+            font-size: 0.9rem;
+        }
+
+        .confidence {
+            font-weight: bold;
+            color: #1f2937;
+            font-size: 0.9rem;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 3px;
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 80px 0;
+            background: #1f2937;
+            color: white;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item {
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #3B82F6;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #1f2937;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: #6b7280;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .about-features {
+            list-style: none;
+        }
+
+        .about-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .about-features li::before {
+            content: "✅";
+            font-size: 1.2rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            background: #f8fafc;
+            text-align: center;
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Market Analysis Section */
+        .market-analysis {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .market-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .market-text h3 {
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem 0;
+            color: #1f2937;
+        }
+
+        .market-text h3:first-child {
+            margin-top: 0;
+        }
+
+        .market-text p {
+            font-size: 1.1rem;
+            color: #6b7280;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .market-stats {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .market-stat-card {
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 16px;
+            border-left: 4px solid #3B82F6;
+            transition: transform 0.3s;
+        }
+
+        .market-stat-card:hover {
+            transform: translateX(5px);
+        }
+
+        .market-stat-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .market-stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #3B82F6;
+            margin-bottom: 0.5rem;
+        }
+
+        .market-stat-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+
+        .market-stat-desc {
+            font-size: 0.9rem;
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #1f2937;
+        }
+
+        .contact p {
+            font-size: 1.2rem;
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+            color: #374151;
+        }
+
+        /* Footer */
+        footer {
+            background: #1f2937;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .market-content {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Animation for elements coming into view */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+                🐕 Bark
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#screenshots">App</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>🐕 Understand Your Pet Like Never Before</h1>
+            <p>Bark uses advanced AI to analyze your pet's vocalizations and tell you exactly what they're feeling - from happiness to hunger, anxiety to excitement.</p>
+            <div class="cta-buttons">
+                <a href="#screenshots" class="btn btn-primary">See How It Works</a>
+                <a href="#contact" class="btn btn-secondary">Get Early Access</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Revolutionary Pet Communication</h2>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🎤</div>
+                    <h3>Real-Time Analysis</h3>
+                    <p>Record your pet's sounds and get instant behavioral insights with confidence scores. Know immediately what your pet needs.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🧠</div>
+                    <h3>AI-Powered Classification</h3>
+                    <p>Advanced machine learning identifies 27+ behavioral categories including alert, hungry, playful, anxious, and pain detection.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🐕</div>
+                    <h3>Multi-Species Support</h3>
+                    <p>Works with dogs, cats, birds, and other animals. Each species has specialized behavioral categories for accurate analysis.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">📊</div>
+                    <h3>Wellness Tracking</h3>
+                    <p>Monitor your pet's emotional patterns over time. Get wellness scores and early health issue detection.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Continuous Learning</h3>
+                    <p>The AI improves with your feedback. Verify predictions to help train the model for better accuracy.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">📱</div>
+                    <h3>Easy to Use</h3>
+                    <p>Simple mobile app interface. Just tap to record or upload audio/video files for instant analysis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Screenshots -->
+    <section id="screenshots" class="screenshots">
+        <div class="container">
+            <h2 class="section-title">See Bark in Action</h2>
+            <div class="screenshots-grid">
+                <div class="screenshot fade-in">
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <div class="screen-header">
+                                <div class="status-bar">
+                                    <span class="time">9:41</span>
+                                    <span class="battery">🔋</span>
+                                </div>
+                                <div class="app-header">
+                                    <h4>🐕 Bark</h4>
+                                    <div class="header-subtitle">Animal Sound Classification</div>
+                                </div>
+                            </div>
+                            <div class="screen-content">
+                                <div class="animal-selector">
+                                    <div class="selector-label">Select Animal Type</div>
+                                    <div class="animal-options">
+                                        <div class="animal-option selected">🐕 Dog</div>
+                                        <div class="animal-option">🐱 Cat</div>
+                                        <div class="animal-option">🐦 Bird</div>
+                                    </div>
+                                </div>
+                                <div class="recording-section">
+                                    <div class="record-button">
+                                        <div class="mic-icon">🎤</div>
+                                    </div>
+                                    <div class="record-text">Tap to Record</div>
+                                    <div class="timer">00:00</div>
+                                </div>
+                                <div class="upload-section">
+                                    <div class="upload-button">
+                                        <span>📁</span>
+                                        <span>Upload Audio/Video</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="screenshot-label">🎙️ Record Your Pet's Sounds</div>
+                </div>
+
+                <div class="screenshot fade-in">
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <div class="screen-header">
+                                <div class="status-bar">
+                                    <span class="time">9:41</span>
+                                    <span class="battery">🔋</span>
+                                </div>
+                                <div class="app-header">
+                                    <h4>🎯 Results</h4>
+                                    <div class="header-subtitle">AI Predictions</div>
+                                </div>
+                            </div>
+                            <div class="screen-content">
+                                <div class="prediction-item">
+                                    <div class="prediction-header">
+                                        <span>🚨</span>
+                                        <span class="category-name">Alert</span>
+                                        <span class="confidence">87%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 87%; background: #EF4444;"></div>
+                                    </div>
+                                </div>
+                                <div class="prediction-item">
+                                    <div class="prediction-header">
+                                        <span>🛡️</span>
+                                        <span class="category-name">Protective</span>
+                                        <span class="confidence">8%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 8%; background: #F59E0B;"></div>
+                                    </div>
+                                </div>
+                                <div class="prediction-item">
+                                    <div class="prediction-header">
+                                        <span>🎾</span>
+                                        <span class="category-name">Playful</span>
+                                        <span class="confidence">5%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 5%; background: #10B981;"></div>
+                                    </div>
+                                </div>
+                                <div style="text-align: center; margin-top: 1rem; padding: 0.8rem; background: #EFF6FF; border-radius: 8px; color: #1E40AF; font-size: 0.9rem;">
+                                    💡 Your dog seems alert - check who's at the door!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="screenshot-label">🎯 Get Instant AI Analysis</div>
+                </div>
+
+                <div class="screenshot fade-in">
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <div class="screen-header">
+                                <div class="status-bar">
+                                    <span class="time">9:41</span>
+                                    <span class="battery">🔋</span>
+                                </div>
+                                <div class="app-header">
+                                    <h4>📊 Wellness</h4>
+                                    <div class="header-subtitle">Pet Health Dashboard</div>
+                                </div>
+                            </div>
+                            <div class="screen-content">
+                                <div style="text-align: center; margin-bottom: 1.5rem;">
+                                    <div style="width: 80px; height: 80px; border-radius: 50%; background: conic-gradient(#10B981 0deg 313deg, #E5E7EB 313deg 360deg); display: flex; align-items: center; justify-content: center; margin: 0 auto; position: relative;">
+                                        <div style="width: 60px; height: 60px; background: white; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                                            <div style="font-size: 1.5rem; font-weight: bold; color: #1F2937;">87</div>
+                                            <div style="font-size: 0.6rem; color: #6B7280;">Wellness</div>
+                                        </div>
+                                    </div>
+                                    <div style="margin-top: 0.5rem; color: #10B981; font-weight: 600;">📈 +5% vs last month</div>
+                                </div>
+                                <div style="font-size: 0.9rem; font-weight: 600; margin-bottom: 1rem; color: #1F2937;">Emotional Breakdown</div>
+                                <div style="background: #F8FAFC; padding: 0.8rem; border-radius: 6px; margin-bottom: 0.5rem;">
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+                                        <span style="font-size: 0.8rem;">😊 Happy</span>
+                                        <span style="font-size: 0.8rem; font-weight: bold;">34%</span>
+                                    </div>
+                                    <div style="height: 4px; background: #E5E7EB; border-radius: 2px;">
+                                        <div style="width: 34%; height: 100%; background: #10B981; border-radius: 2px;"></div>
+                                    </div>
+                                </div>
+                                <div style="background: #F8FAFC; padding: 0.8rem; border-radius: 6px; margin-bottom: 0.5rem;">
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+                                        <span style="font-size: 0.8rem;">🎾 Playful</span>
+                                        <span style="font-size: 0.8rem; font-weight: bold;">28%</span>
+                                    </div>
+                                    <div style="height: 4px; background: #E5E7EB; border-radius: 2px;">
+                                        <div style="width: 28%; height: 100%; background: #F59E0B; border-radius: 2px;"></div>
+                                    </div>
+                                </div>
+                                <div style="background: #F8FAFC; padding: 0.8rem; border-radius: 6px;">
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.3rem;">
+                                        <span style="font-size: 0.8rem;">🚨 Alert</span>
+                                        <span style="font-size: 0.8rem; font-weight: bold;">18%</span>
+                                    </div>
+                                    <div style="height: 4px; background: #E5E7EB; border-radius: 2px;">
+                                        <div style="width: 18%; height: 100%; background: #EF4444; border-radius: 2px;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="screenshot-label">📊 Track Wellness Over Time</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Market Opportunity & Performance</h2>
+            <div class="stats-grid">
+                <div class="stat-item fade-in">
+                    <div class="stat-number">$2.1B</div>
+                    <div class="stat-label">Pet Tech Market Size</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <div class="stat-number">23%</div>
+                    <div class="stat-label">Annual Market Growth</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <div class="stat-number">67%</div>
+                    <div class="stat-label">Pet Owners Struggle to Understand Pets</div>
+                </div>
+                <div class="stat-item fade-in">
+                    <div class="stat-number">85%</div>
+                    <div class="stat-label">Seek Better Communication Solutions</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Analysis Section -->
+    <section class="market-analysis">
+        <div class="container">
+            <h2 class="section-title">Massive Market Opportunity</h2>
+            <div class="market-content">
+                <div class="market-text fade-in">
+                    <h3>🎯 Addressing a $2.1B Market Pain Point</h3>
+                    <p>The pet technology sector is experiencing explosive growth at <strong>23% annually</strong>, driven by pet owners' desire for better communication with their animals. Our research shows that <strong>67% of pet owners struggle to understand their pets' needs</strong>, leading to behavioral issues, stress, and reduced quality of life for both pets and owners.</p>
+                    
+                    <h3>📈 Strong Market Demand Signals</h3>
+                    <p><strong>85% of pet owners actively seek better communication solutions</strong>, representing a massive addressable market. The pet wellness industry continues to expand as owners increasingly view pets as family members, driving demand for innovative health and behavioral monitoring solutions.</p>
+                    
+                    <h3>🚀 First-Mover Advantage</h3>
+                    <p>Bark is positioned as a <strong>first-mover in AI-driven pet behavioral intelligence</strong> with a defensible competitive advantage through our continuously improving machine learning model. Our multi-animal approach with cross-species learning capabilities creates significant barriers to entry.</p>
+                </div>
+                
+                <div class="market-stats fade-in">
+                    <div class="market-stat-card">
+                        <div class="market-stat-icon">🏠</div>
+                        <div class="market-stat-number">70%</div>
+                        <div class="market-stat-label">U.S. Households Own Pets</div>
+                        <div class="market-stat-desc">Over 90 million households represent our target market</div>
+                    </div>
+                    
+                    <div class="market-stat-card">
+                        <div class="market-stat-icon">💰</div>
+                        <div class="market-stat-number">$136B</div>
+                        <div class="market-stat-label">Total Pet Industry Size</div>
+                        <div class="market-stat-desc">Growing 6.1% annually with tech adoption accelerating</div>
+                    </div>
+                    
+                    <div class="market-stat-card">
+                        <div class="market-stat-icon">🤖</div>
+                        <div class="market-stat-number">100+</div>
+                        <div class="market-stat-label">Behavioral Categories</div>
+                        <div class="market-stat-desc">Most comprehensive AI classification system</div>
+                    </div>
+                    
+                    <div class="market-stat-card">
+                        <div class="market-stat-icon">⚡</div>
+                        <div class="market-stat-number"><1s</div>
+                        <div class="market-stat-label">Real-Time Analysis</div>
+                        <div class="market-stat-desc">Instant behavioral insights with 94% accuracy</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text fade-in">
+                    <h2>The Future of Pet Communication</h2>
+                    <p>Bark bridges the communication gap between humans and animals using cutting-edge artificial intelligence. Our proprietary machine learning models analyze audio patterns to decode what your pet is really trying to tell you.</p>
+                    <p>Whether your dog is alerting you to danger, asking for food, or showing signs of anxiety, Bark provides instant, actionable insights that help you be a better pet parent.</p>
+                    <ul class="about-features">
+                        <li>Advanced neural network architecture</li>
+                        <li>Continuous learning from user feedback</li>
+                        <li>Multi-species behavioral analysis</li>
+                        <li>Real-time wellness monitoring</li>
+                        <li>Early health issue detection</li>
+                        <li>Veterinarian-approved insights</li>
+                    </ul>
+                </div>
+                <div class="about-image fade-in">
+                    <div style="background: linear-gradient(135deg, #EFF6FF, #DBEAFE); padding: 3rem; border-radius: 20px; text-align: center;">
+                        <div style="font-size: 8rem; margin-bottom: 1rem;">🐕</div>
+                        <h3 style="color: #1E40AF; margin-bottom: 1rem;">AI-Powered Pet Understanding</h3>
+                        <p style="color: #3B82F6;">Transform your relationship with your pet through the power of artificial intelligence</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-content fade-in">
+                <h2>Get Early Access</h2>
+                <p>Be among the first to experience the future of pet communication. Join our beta program and help shape the development of Bark.</p>
+                <div class="cta-buttons">
+                    <a href="mailto:kayla.casale@gmail.com" class="btn btn-primary">Request Beta Access</a>
+                    <a href="mailto:kayla.casale@gmail.com" class="btn btn-secondary">Investor Inquiries</a>
+                </div>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span>📧</span>
+                        <span>kayla.casale@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>💼</span>
+                        <span>kayla.casale@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>🌐</span>
+                        <span>www.barkapp.com</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">🐕 Bark</div>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="bark-patent-application.html">Patent</a></li>
+                </ul>
+                <div>&copy; 2024 Bark App. All rights reserved.</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add some interactivity to the record button
+        document.addEventListener('DOMContentLoaded', function() {
+            const recordButtons = document.querySelectorAll('.record-button');
+            recordButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 150);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
